@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+_Last synced: 2026-12-01_
+
 _Last synced: 2026-11-30_
 
 _Last synced: 2026-11-29_
