@@ -56,23 +56,8 @@ def update_sync_report() -> None:
     print(f"[agent] Sync report updated -> {out}")
 
 
-def refresh_changelog() -> None:
-    changelog = REPO_ROOT / "CHANGELOG.md"
-    if not changelog.exists():
-        return
-    today = date.today().isoformat()
-    content = changelog.read_text()
-    if today not in content:
-        content = content.replace(
-            "## [Unreleased]", f"## [Unreleased]\n\n_Last synced: {today}_", 1
-        )
-        changelog.write_text(content)
-    print("[agent] Refreshed CHANGELOG timestamp")
-
-
 if __name__ == "__main__":
     print(f"[agent] Starting nightly agent - {date.today().isoformat()}")
     sync_self()
     update_sync_report()
-    refresh_changelog()
     print("[agent] Done.")
