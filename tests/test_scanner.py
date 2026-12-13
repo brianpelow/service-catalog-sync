@@ -2,6 +2,7 @@
 
 import tempfile
 from pathlib import Path
+
 from catalogsync.scanners.repo import scan_repo
 
 
@@ -15,7 +16,7 @@ def test_scan_empty_repo() -> None:
 
 def test_scan_detects_python() -> None:
     with tempfile.TemporaryDirectory() as tmpdir:
-        (Path(tmpdir) / "pyproject.toml").write_text("[project]\nname = \"test\"\n")
+        (Path(tmpdir) / "pyproject.toml").write_text('[project]\nname = "test"\n')
         result = scan_repo(Path(tmpdir))
         assert result.language == "Python"
 
@@ -49,7 +50,8 @@ def test_scan_extracts_description() -> None:
     with tempfile.TemporaryDirectory() as tmpdir:
         path = Path(tmpdir)
         (path / "README.md").write_text(
-            "# My Service\n\n> A payments processing service for regulated industries.\n\n## Overview\n"
+            "# My Service\n\n> A payments processing service for regulated industries.\n\n## "
+            "Overview\n"
         )
         result = scan_repo(path)
         assert len(result.description) > 10

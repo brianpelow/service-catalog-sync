@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from catalogsync.models.entity import RepoScan
 
+from catalogsync.models.entity import RepoScan
 
 LANGUAGE_INDICATORS = {
     "Python": ["pyproject.toml", "setup.py", "requirements.txt", "Pipfile"],
@@ -60,7 +60,8 @@ def scan_repo(repo_path: Path, github_slug: str = "") -> RepoScan:
         owner=owner,
         description=description,
         has_api=_has_api(repo_path),
-        has_dockerfile=(repo_path / "Dockerfile").exists() or (repo_path / "docker-compose.yml").exists(),
+        has_dockerfile=(repo_path / "Dockerfile").exists()
+        or (repo_path / "docker-compose.yml").exists(),
         has_ci=(repo_path / ".github" / "workflows").exists(),
         lifecycle=lifecycle,
         github_slug=github_slug or f"brianpelow/{name}",

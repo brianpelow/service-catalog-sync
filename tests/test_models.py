@@ -1,6 +1,6 @@
 """Tests for catalog entity models."""
 
-from catalogsync.models.entity import CatalogEntity, EntityMetadata, ComponentSpec, RepoScan
+from catalogsync.models.entity import CatalogEntity, ComponentSpec, EntityMetadata, RepoScan
 
 
 def test_entity_metadata_defaults() -> None:

@@ -2,9 +2,14 @@
 
 import tempfile
 from pathlib import Path
+
 from catalogsync.core.config import SyncConfig
 from catalogsync.models.entity import RepoScan
-from catalogsync.writers.yaml_writer import build_entity, write_catalog_yaml, generate_catalog_yaml_string
+from catalogsync.writers.yaml_writer import (
+    build_entity,
+    generate_catalog_yaml_string,
+    write_catalog_yaml,
+)
 
 
 def make_scan(**kwargs) -> RepoScan:
