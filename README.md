@@ -29,7 +29,7 @@ but struggle with catalog staleness and manual YAML maintenance.
 ## Quick start
 
 ```bash
-pip install service-catalog-sync
+pip install git+https://github.com/brianpelow/service-catalog-sync
 
 export GITHUB_TOKEN=your_token
 export BACKSTAGE_URL=https://your-backstage.example.com
