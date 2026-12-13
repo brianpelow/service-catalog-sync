@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+
 from pydantic import BaseModel, Field
 
 
@@ -18,7 +19,7 @@ class SyncConfig(BaseModel):
     industry: str = Field("fintech", description="Industry context")
 
     @classmethod
-    def from_env(cls) -> "SyncConfig":
+    def from_env(cls) -> SyncConfig:
         return cls(
             github_token=os.environ.get("GITHUB_TOKEN", ""),
             backstage_url=os.environ.get("BACKSTAGE_URL", ""),

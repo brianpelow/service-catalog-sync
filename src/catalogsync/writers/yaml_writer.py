@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 import yaml
 
-from catalogsync.models.entity import CatalogEntity, EntityMetadata, ComponentSpec, RepoScan
 from catalogsync.core.config import SyncConfig
+from catalogsync.models.entity import CatalogEntity, ComponentSpec, EntityMetadata, RepoScan
 
 
 def build_entity(scan: RepoScan, config: SyncConfig) -> CatalogEntity:

@@ -3,15 +3,20 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 import typer
 from rich.console import Console
-from rich.table import Table
 from rich.panel import Panel
 from rich.syntax import Syntax
+from rich.table import Table
 
 from catalogsync.core.config import SyncConfig
 from catalogsync.scanners.repo import scan_repo
-from catalogsync.writers.yaml_writer import build_entity, write_catalog_yaml, generate_catalog_yaml_string
+from catalogsync.writers.yaml_writer import (
+    build_entity,
+    generate_catalog_yaml_string,
+    write_catalog_yaml,
+)
 
 app = typer.Typer(name="catalog-sync", help="Automated Backstage catalog hydration.")
 console = Console()
@@ -23,20 +28,22 @@ def scan(
     github_slug: str = typer.Option("", "--slug", help="GitHub org/repo slug"),
 ) -> None:
     """Scan a repository and display inferred metadata."""
-    config = SyncConfig.from_env()
     result = scan_repo(Path(path), github_slug)
 
-    console.print(Panel.fit(
-        f"Name: [cyan]{result.name}[/cyan]\n"
-        f"Language: [yellow]{result.language}[/yellow]\n"
-        f"Framework: {result.framework or 'none detected'}\n"
-        f"Owner: [green]{result.owner}[/green]\n"
-        f"Lifecycle: {result.lifecycle}\n"
-        f"Tech stack: {', '.join(result.tech_stack) or 'none detected'}\n"
-        f"Tags: {', '.join(result.tags) or 'none'}\n"
-        f"Has CI: {result.has_ci} | Has API: {result.has_api} | Has Docker: {result.has_dockerfile}",
-        title=f"Scan: {path}",
-    ))
+    console.print(
+        Panel.fit(
+            f"Name: [cyan]{result.name}[/cyan]\n"
+            f"Language: [yellow]{result.language}[/yellow]\n"
+            f"Framework: {result.framework or 'none detected'}\n"
+            f"Owner: [green]{result.owner}[/green]\n"
+            f"Lifecycle: {result.lifecycle}\n"
+            f"Tech stack: {', '.join(result.tech_stack) or 'none detected'}\n"
+            f"Tags: {', '.join(result.tags) or 'none'}\n"
+            f"Has CI: {result.has_ci} | Has API: {result.has_api} | Has Docker: "
+            f"{result.has_dockerfile}",
+            title=f"Scan: {path}",
+        )
+    )
 
 
 @app.command("generate")
