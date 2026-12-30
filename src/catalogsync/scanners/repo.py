@@ -9,7 +9,7 @@ from catalogsync.models.entity import RepoScan
 
 LANGUAGE_INDICATORS = {
     "Python": ["pyproject.toml", "setup.py", "requirements.txt", "Pipfile"],
-    "TypeScript": ["tsconfig.json", "package.json"],
+    "TypeScript": ["tsconfig.json"],
     "JavaScript": ["package.json"],
     "Go": ["go.mod", "go.sum"],
     "Java": ["pom.xml", "build.gradle"],
@@ -64,9 +64,20 @@ def scan_repo(repo_path: Path, github_slug: str = "") -> RepoScan:
         or (repo_path / "docker-compose.yml").exists(),
         has_ci=(repo_path / ".github" / "workflows").exists(),
         lifecycle=lifecycle,
-        github_slug=github_slug or f"brianpelow/{name}",
+        github_slug=github_slug or _origin_slug(repo_path),
         tags=tags,
     )
+
+
+def _origin_slug(repo_path: Path) -> str:
+    """Read owner/name from the git remote. Empty when there is none; never a guess."""
+    config = repo_path / ".git" / "config"
+    if not config.is_file():
+        return ""
+    match = re.search(
+        r"url = \S*github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?\s", config.read_text() + "\n"
+    )
+    return match.group(1) if match else ""
 
 
 def _extract_description(repo_path: Path) -> str:
@@ -124,7 +135,7 @@ def _detect_owner(repo_path: Path) -> str:
     codeowners = repo_path / ".github" / "CODEOWNERS"
     if codeowners.exists():
         content = codeowners.read_text(errors="ignore")
-        match = re.search(r"@([\w/-]+)", content)
+        match = re.search(r"(?:^|\s)@([\w/-]+)", content)
         if match:
             owner = match.group(1)
             if "/" in owner:
@@ -137,19 +148,23 @@ def _detect_lifecycle(repo_path: Path) -> str:
     readme = repo_path / "README.md"
     if readme.exists():
         content = readme.read_text(errors="ignore").lower()
-        if "deprecated" in content or "archived" in content:
+        if re.search(
+            r"\bthis (repo\w*|project|service|package) is (now )?(deprecated|archived)\b", content
+        ):
             return "deprecated"
-        if "experimental" in content or "alpha" in content:
+        if re.search(r"\b(status|stage|lifecycle)\W{1,6}(experimental|alpha)\b", content):
             return "experimental"
     return "production"
 
 
 def _has_api(repo_path: Path) -> bool:
     patterns = ["openapi", "swagger", "api.yaml", "api.json"]
-    for f in repo_path.rglob("*"):
-        if any(p in f.name.lower() for p in patterns):
-            return True
-    return False
+    skip = {".git", ".venv", "node_modules"}
+    return any(
+        any(p in f.name.lower() for p in patterns)
+        for f in repo_path.rglob("*")
+        if not skip.intersection(f.relative_to(repo_path).parts)
+    )
 
 
 def _build_tags(language: str, framework: str, tech_stack: list[str]) -> list[str]:

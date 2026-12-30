@@ -1,3 +1,5 @@
-# Architecture Decision Records
+# Architecture decision records
 
-This directory contains ADRs for service-catalog-sync.
+| Record | Decision |
+|--------|----------|
+| [0001](./0001-infer-only-what-the-repository-shows.md) | Infer only what the repository shows |
