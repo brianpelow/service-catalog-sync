@@ -100,7 +100,7 @@ def batch(
     """Generate catalog-info.yaml for all repos in a directory."""
     config = SyncConfig.from_env()
     base = Path(path)
-    repos = [d for d in base.iterdir() if d.is_dir() and not d.name.startswith(".")][:limit]
+    repos = sorted(d for d in base.iterdir() if d.is_dir() and not d.name.startswith("."))[:limit]
 
     table = Table(title="Catalog sync", border_style="dim")
     table.add_column("Repo", style="cyan")
@@ -108,7 +108,7 @@ def batch(
     table.add_column("Owner", style="green")
     table.add_column("Written")
 
-    for repo_dir in sorted(repos):
+    for repo_dir in repos:
         s = scan_repo(repo_dir)
         entity = build_entity(s, config)
         written = "dry run"

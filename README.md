@@ -10,8 +10,8 @@
 
 `service-catalog-sync` automates the most painful part of running Backstage —
 keeping the catalog up to date. It scans your repositories, infers language,
-framework, ownership, and SLO configuration, then generates and pushes
-`catalog-info.yaml` files automatically.
+framework and ownership, then writes `catalog-info.yaml` files for you to
+review and commit.
 
 Built for platform engineering teams in regulated financial services and
 manufacturing who maintain Backstage as their engineering system of record
@@ -23,7 +23,7 @@ but struggle with catalog staleness and manual YAML maintenance.
 |---------|-------------|
 | `catalog-sync scan` | Scan a repo and infer catalog metadata |
 | `catalog-sync generate` | Generate catalog-info.yaml for a repo |
-| `catalog-sync sync` | Scan, generate, and push to GitHub |
+| `catalog-sync sync` | Scan and write `catalog-info.yaml` into the repo |
 | `catalog-sync batch` | Process all repos in a directory |
 
 ## Quick start
@@ -31,12 +31,9 @@ but struggle with catalog staleness and manual YAML maintenance.
 ```bash
 pip install git+https://github.com/brianpelow/service-catalog-sync
 
-export GITHUB_TOKEN=your_token
-export BACKSTAGE_URL=https://your-backstage.example.com
-
 catalog-sync scan ./my-service
 catalog-sync generate ./my-service --output catalog-info.yaml
-catalog-sync sync ./my-service --repo org/my-service
+catalog-sync sync ./my-service --slug org/my-service
 ```
 
 ## Generated catalog-info.yaml
@@ -56,6 +53,8 @@ spec:
   owner: payments-team
   system: payments-platform
 ```
+
+The GitHub slug comes from the git remote. If there is no GitHub remote and no `--slug`, the annotation is left out. The tool writes files only; it does not push or call Backstage.
 
 ## Contributing
 
