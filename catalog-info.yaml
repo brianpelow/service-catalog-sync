@@ -5,12 +5,11 @@ metadata:
   description: "Automated Backstage catalog hydration \u2014 scans repos, infers ownership\
     \ and tech stack, keeps catalog fresh via CI."
   annotations:
-    github.com/project-slug: brianpelow/service-catalog-sync
     backstage.io/techdocs-ref: dir:.
-    backstage.io/ci-cd: github-actions
+    github.com/project-slug: brianpelow/service-catalog-sync
   tags:
   - python
 spec:
   type: service
-  lifecycle: experimental
+  lifecycle: production
   owner: brianpelow
